@@ -1,0 +1,216 @@
+{
+  "info": {
+    "_postman_id": "30537372-cf39-4449-9763-2f71b3fb12d0",
+    "name": "Cantina QA",
+    "description": "Coleção da Cantina SENAI versão 1.1 (Aulas 14 e 15).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET - Versão do sistema",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status correto\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Versão correta\", function () {",
+              "    pm.expect(pm.response.json().versao).to.eql(\"1.1\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/versao",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "versao"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET - Listar produtos",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status correto\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Tem 3 produtos\", function () {",
+              "    pm.expect(pm.response.json().length).to.eql(3);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/produtos",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "produtos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "POST - Simular compra",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status correto\", function () {",
+              "    pm.response.to.have.status(Number(pm.variables.get(\"status_esperado\")));",
+              "});",
+              "pm.test(\"Mensagem correta\", function () {",
+              "    pm.expect(pm.response.json().mensagem).to.eql(",
+              "        pm.variables.get(\"mensagem_esperada\"));",
+              "});",
+              "pm.test(\"Saldo restante correto\", function () {",
+              "    pm.expect(pm.response.json().saldo_restante).to.eql(",
+              "        JSON.parse(pm.variables.get(\"restante_esperado\")));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"saldo\": {{saldo}}, \"item\": \"{{item}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/compras/simular",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "compras",
+            "simular"
+          ]
+        }
+      }
+    },
+    {
+      "name": "POST - Simular recarga",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status correto\", function () {",
+              "    pm.response.to.have.status(Number(pm.variables.get(\"status_esperado\")));",
+              "});",
+              "pm.test(\"Mensagem correta\", function () {",
+              "    pm.expect(pm.response.json().mensagem).to.eql(",
+              "        pm.variables.get(\"mensagem_esperada\"));",
+              "});",
+              "pm.test(\"Saldo novo correto\", function () {",
+              "    pm.expect(pm.response.json().saldo_novo).to.eql(",
+              "        JSON.parse(pm.variables.get(\"novo_saldo_esperado\")));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"saldo\": {{saldo}}, \"valor\": {{valor}}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/recargas/simular",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "recargas",
+            "simular"
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "saldo",
+      "value": "10"
+    },
+    {
+      "key": "item",
+      "value": "suco"
+    },
+    {
+      "key": "valor",
+      "value": "50"
+    },
+    {
+      "key": "status_esperado",
+      "value": "200"
+    },
+    {
+      "key": "mensagem_esperada",
+      "value": "COMPRA APROVADA"
+    },
+    {
+      "key": "restante_esperado",
+      "value": "5"
+    },
+    {
+      "key": "novo_saldo_esperado",
+      "value": "60"
+    }
+  ]
+}

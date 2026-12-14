@@ -1,0 +1,38 @@
+CANTINA SENAI - versão 1.1  (simulador de compras)
+==================================================
+
+COMO LIGAR
+  Dê dois cliques em iniciar.bat (abre uma janela preta: NÃO feche).
+  Ou, no terminal, dentro desta pasta:  python servidor.py
+  Depois abra no navegador:  http://127.0.0.1:8000/
+
+O QUE TEM NESTA PASTA
+  servidor.py                            o sistema (tela + API)
+  iniciar.bat                            liga o servidor com dois cliques
+  Cantina_QA_v1.1.postman_collection.json  coleção pronta para importar no Postman
+  teste_execucao.py                      teste da tela com Playwright (tira print sozinho)
+  evidencias/                            pasta para guardar os prints
+  logs/cantina.log                       criado sozinho quando o servidor recebe pedidos
+
+NOTAS DA VERSÃO 1.1 (o que a equipe de desenvolvimento entregou)
+  - Corrigido: quem tinha saldo igual ao preço não conseguia comprar (defeito da Aula 14).
+  - Novo: recarga de saldo pela API (POST /api/recargas/simular).
+  - Novo: a tela aceita o saldo digitado com vírgula ou com ponto.
+  - Novo: o servidor registra cada pedido no arquivo logs/cantina.log.
+  - Novo: GET /api/versao mostra a versão do sistema.
+
+REGRAS DE NEGÓCIO (o "contrato" do sistema)
+  RN01  Preços: suco R$ 5,00 · salgado R$ 6,50 · bolo R$ 4,00
+  RN02  Saldo MAIOR OU IGUAL ao preço -> COMPRA APROVADA (restante = saldo - preço)
+  RN03  Saldo MENOR que o preço -> SALDO INSUFICIENTE
+  RN04  Produto que não existe -> ITEM NAO EXISTE
+  RN05  Recarga de R$ 5,00 até R$ 100,00 (os dois valores valem) -> RECARGA APROVADA
+        (saldo_novo = saldo + valor). Fora disso -> VALOR INVALIDO
+  RN06  Na tela, o saldo pode ser digitado com vírgula ou ponto (6,50 = 6.50)
+  RN07  O nome do produto vale com letra maiúscula ou minúscula (Suco = suco)
+
+ENDEREÇOS DA API
+  GET  /api/versao
+  GET  /api/produtos
+  POST /api/compras/simular   corpo: {"saldo": 10, "item": "suco"}
+  POST /api/recargas/simular  corpo: {"saldo": 10, "valor": 50}
