@@ -1,0 +1,24 @@
+$kind: http-request
+url: "{{base_url}}/api/recargas/simular"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"saldo": {{saldo}}, "valor": {{valor}}}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status correto", function () {
+          pm.response.to.have.status(Number(pm.variables.get("status_esperado")));
+      });
+      pm.test("Mensagem correta", function () {
+          pm.expect(pm.response.json().mensagem).to.eql(
+              pm.variables.get("mensagem_esperada"));
+      });
+      pm.test("Saldo novo correto", function () {
+          pm.expect(pm.response.json().saldo_novo).to.eql(
+              JSON.parse(pm.variables.get("novo_saldo_esperado")));
+      });
+    language: text/javascript
+order: 4000

@@ -1,0 +1,24 @@
+$kind: http-request
+url: "{{base_url}}/api/compras/simular"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"saldo": {{saldo}}, "item": "{{item}}"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status correto", function () {
+          pm.response.to.have.status(Number(pm.variables.get("status_esperado")));
+      });
+      pm.test("Mensagem correta", function () {
+          pm.expect(pm.response.json().mensagem).to.eql(
+              pm.variables.get("mensagem_esperada"));
+      });
+      pm.test("Saldo restante correto", function () {
+          pm.expect(pm.response.json().saldo_restante).to.eql(
+              JSON.parse(pm.variables.get("restante_esperado")));
+      });
+    language: text/javascript
+order: 3000
